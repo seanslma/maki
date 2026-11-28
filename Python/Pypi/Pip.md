@@ -18,3 +18,9 @@ python -m build --outdir build-output/
 python -m build --wheel --no-isolation --outdir build-output/
 ```
 - `--no-isolation`: will not create a separate env, faster but less reproducible
+
+
+## install a local package
+```sh
+pip install --no-deps --editable .
+```

@@ -6,6 +6,12 @@ Automatically convert notebook files to .py files
 conda install -c conda-forge jupytext
 ```
 
+## Enable extension
+Should we do it? after upgrading to latest jupyterlab, all works!
+```sh
+jupyter server extension enable jupyterlab_jupytext
+```
+
 ## Settings
 In repo add `jupytext.toml`:
 ```toml
