@@ -44,6 +44,20 @@ requests.get('https://my.example.com/')
 ...
 ```
 
+Here is the better solution for both Linux and Windows.
+
+linux:
+- Install self-signed certificates in docker image
+  `COPY certificate/my-ca.crt /usr/local/share/ca-certificates/extra/; RUN update-ca-certificates`
+- Make requests and httpx use the system CA store
+  `ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt`
+- SSL configuration for httpx https://www.python-httpx.org/compatibility/#ssl-configuration
+  `ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`
+
+windows:
+- Install certs in windows certstore: certmgr.msc root and itermediate
+- Install `pip-system-certs` in python env to force Python's requests library to trust Windows certificate store
+
 ## show cert path
 ```py
 #option 1
